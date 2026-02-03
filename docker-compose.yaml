@@ -1,0 +1,12 @@
+services:
+  flask-app:
+    build: .
+    container_name: flask-app-cdr
+    ports:
+      - "5000:5000"
+    networks:
+      - flask-network
+    restart: unless-stopped
+
+networks:
+  flask-network:

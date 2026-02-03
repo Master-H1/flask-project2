@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='/css/style.css')}}"
+    />
+    <title>{%block title%} Second Flask Project {%endblock%}</title>
+  </head>
+  <body>
+    <nav>
+      <h2>Flask Starter</h2>
+      <li><a href="{{url_for('main.home')}}">Home</a></li>
+      <li><a href="{{url_for('main.about')}}">About Us</a></li>
+      <li><a href="{{ url_for('main.services') }}">Services</a></li>
+      <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+      <li>
+        <a href="{{ url_for('main.user_profile', name='Merabu', age=20) }}"
+          >User</a
+        >
+      </li>
+    </nav>
+    <main>{%block content%} {%endblock%}</main>
+  </body>
+</html>
